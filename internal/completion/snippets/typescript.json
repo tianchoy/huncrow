@@ -1,0 +1,134 @@
+[
+  {
+    "prefix": "function",
+    "label": "function declaration",
+    "body": "function ${1:name}(${2:value}: ${3:unknown}): ${4:void} {\n  $0\n}",
+    "description": "Declare a function with parameter and return types."
+  },
+  {
+    "prefix": "arrow",
+    "label": "arrow function",
+    "body": "const ${1:name} = (${2:value}: ${3:unknown}): ${4:void} => {\n  $0\n};",
+    "description": "Declare a typed arrow function."
+  },
+  {
+    "prefix": "async",
+    "label": "async function",
+    "body": "async function ${1:name}(${2:value}: ${3:unknown}): Promise<${4:void}> {\n  $0\n}",
+    "description": "Declare an async function with a typed promise."
+  },
+  {
+    "prefix": "method",
+    "label": "method declaration",
+    "body": "${1:name}(${2:value}: ${3:unknown}): ${4:void} {\n  $0\n}",
+    "description": "Declare a typed class method."
+  },
+  {
+    "prefix": "if",
+    "label": "if block",
+    "body": "if (${1:condition}) {\n  $0\n}",
+    "description": "Run a block conditionally."
+  },
+  {
+    "prefix": "forof",
+    "label": "forof loop",
+    "body": "for (const ${1:item} of ${2:items}) {\n  $0\n}",
+    "description": "Iterate over an iterable."
+  },
+  {
+    "prefix": "switch",
+    "label": "switch statement",
+    "body": "switch (${1:value}) {\n  case ${2:match}:\n    $0\n    break;\n  default:\n    break;\n}",
+    "description": "Branch on a value with switch."
+  },
+  {
+    "prefix": "try",
+    "label": "try catch",
+    "body": "try {\n  ${1:operation()};\n} catch (${2:error}) {\n  $0\n}",
+    "description": "Handle exceptions raised by an operation."
+  },
+  {
+    "prefix": "class",
+    "label": "class declaration",
+    "body": "class ${1:Name} {\n  constructor(public readonly ${2:value}: ${3:unknown}) {}\n  $0\n}",
+    "description": "Declare a class with a parameter property."
+  },
+  {
+    "prefix": "interface",
+    "label": "interface declaration",
+    "body": "interface ${1:Name} {\n  ${2:property}: ${3:string};\n  $0\n}",
+    "description": "Declare an interface with a property."
+  },
+  {
+    "prefix": "type",
+    "label": "type alias",
+    "body": "type ${1:Name} = ${2:unknown};\n$0",
+    "description": "Declare a type alias."
+  },
+  {
+    "prefix": "import",
+    "label": "import named binding",
+    "body": "import { ${1:name} } from '${2:module}';\n$0",
+    "description": "Import a named export from a module."
+  },
+  {
+    "prefix": "test",
+    "label": "test case",
+    "body": "test('${1:description}', () => {\n  $0\n});",
+    "description": "Declare a test with the project's test runner."
+  },
+  {
+    "prefix": "log",
+    "label": "log to console",
+    "body": "console.log(${1:value});$0",
+    "description": "Log a value to the console."
+  },
+  {
+    "prefix": "error",
+    "label": "error to console",
+    "body": "console.error(${1:error});$0",
+    "description": "Report an error to the console."
+  },
+  {
+    "prefix": "map",
+    "label": "map array values",
+    "body": "${1:items}.map((${2:item}) => ${3:$2.value})$0",
+    "description": "Transform each item in an array."
+  },
+  {
+    "prefix": "filter",
+    "label": "filter array values",
+    "body": "${1:items}.filter((${2:item}) => ${3:$2.active})$0",
+    "description": "Keep array items matching a condition."
+  },
+  {
+    "prefix": "fetch",
+    "label": "fetch JSON response",
+    "body": "const ${1:response} = await fetch(${2:url});\nif (!$1.ok) {\n  throw new Error($1.statusText);\n}\nconst ${3:data} = await $1.json();\n$0",
+    "description": "Check the HTTP response before parsing JSON."
+  },
+  {
+    "prefix": "timeout",
+    "label": "timeout delayed callback",
+    "body": "setTimeout(() => {\n  $0\n}, ${1:1000});",
+    "description": "Run a callback after a delay in milliseconds."
+  },
+  {
+    "prefix": "describe",
+    "label": "describe test suite",
+    "body": "describe('${1:feature}', () => {\n  $0\n});",
+    "description": "Group related test cases."
+  },
+  {
+    "prefix": "record",
+    "label": "record dictionary",
+    "body": "const ${1:entries}: Record<${2:string}, ${3:unknown}> = {\n  $0\n};",
+    "description": "Declare a dictionary with typed keys and values."
+  },
+  {
+    "prefix": "guard",
+    "label": "guard class instance",
+    "body": "function is${1:Error}(${2:value}: unknown): $2 is $1 {\n  return $2 instanceof $1;\n}\n$0",
+    "description": "Declare a custom type predicate."
+  }
+]

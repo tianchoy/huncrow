@@ -1,0 +1,122 @@
+[
+  {
+    "prefix": "func",
+    "label": "func declaration",
+    "body": "func ${1:name}(${2:params}) {\n\t$0\n}",
+    "description": "Declare a function."
+  },
+  {
+    "prefix": "method",
+    "label": "method declaration",
+    "body": "func (${1:r} *${2:Receiver}) ${3:Method}(${4:params}) {\n\t$0\n}",
+    "description": "Declare a pointer-receiver method."
+  },
+  {
+    "prefix": "main",
+    "label": "main function",
+    "body": "func main() {\n\t$0\n}",
+    "description": "Define the program entry point."
+  },
+  {
+    "prefix": "if",
+    "label": "if block",
+    "body": "if ${1:condition} {\n\t$0\n}",
+    "description": "Run a block conditionally."
+  },
+  {
+    "prefix": "iferr",
+    "label": "iferr return",
+    "body": "if ${1:err} != nil {\n\treturn ${2:$1}\n}\n$0",
+    "description": "Return when an error is present."
+  },
+  {
+    "prefix": "for",
+    "label": "for loop",
+    "body": "for ${1:i} := 0; $1 < ${2:n}; $1++ {\n\t$0\n}",
+    "description": "Iterate with an index."
+  },
+  {
+    "prefix": "forrange",
+    "label": "forrange loop",
+    "body": "for ${1:index}, ${2:value} := range ${3:items} {\n\t$0\n}",
+    "description": "Iterate over a collection with range."
+  },
+  {
+    "prefix": "switch",
+    "label": "switch statement",
+    "body": "switch ${1:value} {\ncase ${2:match}:\n\t$0\ndefault:\n}",
+    "description": "Branch on a value with switch."
+  },
+  {
+    "prefix": "struct",
+    "label": "struct type",
+    "body": "type ${1:Name} struct {\n\t${2:Field} ${3:string}\n\t$0\n}",
+    "description": "Declare a named struct type."
+  },
+  {
+    "prefix": "interface",
+    "label": "interface type",
+    "body": "type ${1:Name} interface {\n\t${2:Method}(${3:params}) ${4:error}\n\t$0\n}",
+    "description": "Declare an interface with a method."
+  },
+  {
+    "prefix": "import",
+    "label": "import block",
+    "body": "import (\n\t\"${1:package/path}\"\n)\n$0",
+    "description": "Import packages in a grouped declaration."
+  },
+  {
+    "prefix": "test",
+    "label": "test function",
+    "body": "func Test${1:Name}(t *testing.T) {\n\t$0\n}",
+    "description": "Declare a test in a Go test file."
+  },
+  {
+    "prefix": "pln",
+    "label": "pln print line",
+    "body": "fmt.Println(${1:value})$0",
+    "description": "Print values followed by a newline."
+  },
+  {
+    "prefix": "pf",
+    "label": "pf formatted print",
+    "body": "fmt.Printf(\"${1:%v}\\n\", ${2:value})$0",
+    "description": "Print a formatted line."
+  },
+  {
+    "prefix": "goroutine",
+    "label": "goroutine anonymous function",
+    "body": "go func() {\n\t$0\n}()",
+    "description": "Start a goroutine with an inline function."
+  },
+  {
+    "prefix": "defer",
+    "label": "defer cleanup block",
+    "body": "defer func() {\n\t$0\n}()",
+    "description": "Run cleanup code when the surrounding function returns."
+  },
+  {
+    "prefix": "ctx",
+    "label": "ctx timeout",
+    "body": "ctx, cancel := context.WithTimeout(${1:ctx}, ${2:5}*time.Second)\ndefer cancel()\n$0",
+    "description": "Derive a context with a timeout and release its timer."
+  },
+  {
+    "prefix": "select",
+    "label": "select channel receive",
+    "body": "select {\ncase ${1:value} := <-${2:ch}:\n\t$0\ncase <-${3:ctx}.Done():\n\treturn $3.Err()\n}",
+    "description": "Wait for a value or propagate cancellation."
+  },
+  {
+    "prefix": "subtest",
+    "label": "subtest named test case",
+    "body": "t.Run(\"${1:case}\", func(t *testing.T) {\n\t$0\n})",
+    "description": "Run a named test case inside a Go test."
+  },
+  {
+    "prefix": "bench",
+    "label": "bench benchmark",
+    "body": "func Benchmark${1:Name}(b *testing.B) {\n\tfor b.Loop() {\n\t\t$0\n\t}\n}",
+    "description": "Benchmark an operation with testing.B.Loop."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "prefix": "uvue",
+    "label": "uvue",
+    "body": "<template>\n\t<view class=\"${1:container}\">\n\t\t$0\n\t</view>\n</template>\n\n<script setup lang=\"uts\">\n\n</script>\n\n<style>\n\t.${1:container} {\n\t}\n</style>",
+    "description": "uni-app x UVue 单文件组件骨架"
+  },
+  {
+    "prefix": "uvuescript",
+    "label": "uvuescript",
+    "body": "<script setup lang=\"uts\">\n\t$0\n</script>",
+    "description": "UVue script setup 块"
+  },
+  {
+    "prefix": "uvuestyle",
+    "label": "uvuestyle",
+    "body": "<style>\n\t$0\n</style>",
+    "description": "UVue style 块"
+  },
+  {
+    "prefix": "uvfor",
+    "label": "uvfor",
+    "body": "<view v-for=\"(${1:item}, ${2:index}) in ${3:list}\" :key=\"${2:index}\">\n\t$0\n</view>",
+    "description": "UVue 列表渲染"
+  },
+  {
+    "prefix": "uvif",
+    "label": "uvif",
+    "body": "<view v-if=\"${1:condition}\">\n\t$0\n</view>",
+    "description": "UVue 条件渲染"
+  },
+  {
+    "prefix": "uinterp",
+    "label": "uinterp",
+    "body": "{{ $0 }}",
+    "description": "UVue 模板插值表达式"
+  },
+  {
+    "prefix": "uprobs",
+    "label": "uprobs",
+    "body": "const props = defineProps<{\n\t${1:title}: ${2:string}\n\t$0\n}>()",
+    "description": "UVue script setup 定义 props"
+  },
+  {
+    "prefix": "uemits",
+    "label": "uemits",
+    "body": "const emit = defineEmits<{\n\t${1:change}: [value: ${2:string}]\n\t$0\n}>()",
+    "description": "UVue script setup 定义 emits"
+  },
+  {
+    "prefix": "uonload",
+    "label": "uonload",
+    "body": "onLoad((options) => {\n\t$0\n})",
+    "description": "uni-app x 页面加载生命周期"
+  },
+  {
+    "prefix": "uifdef",
+    "label": "uifdef",
+    "body": "<!-- #ifdef ${1:APP-ANDROID} -->\n\t$0\n<!-- #endif -->",
+    "description": "UVue 模板条件编译块"
+  }
+]
